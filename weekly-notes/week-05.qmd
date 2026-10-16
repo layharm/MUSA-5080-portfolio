@@ -1,0 +1,70 @@
+---
+title: "Week 5: Machine Learning "
+description: "First impressions, and getting the workflow running."
+date: 2026-09-11
+---
+
+## What We Did
+
+<!-- CHANGE THIS: replace with your own notes -->
+--
+Review from last week 
+- what is the differnce between st.set() and st.transform
+st.set() is not to set the corridinate system to what you want it to be, it has to be in what you know it to be, then it can be "transformed" with st.transform() 
+
+
+Linear Regression
+
+Machine learning attempts to predict something using a different variable  
+
+- relationship between income and rent is 
+- features = variables = indicators 
+
+Y = f(x) + E  |    rigid ---------------- flexible 
+
+
+Parametric v Non-Parametric
+- parametric assusme a functional form 
+
+
+M1 <-- lm (med_rent~med_inc,data=tracts)
+
+Summary M1
+
+larger t-value means we are more confident that the relationship or slope is accurate
+
+
+Noise in Y goes in the residuals
+- systematic variation (not noise)
+Noise in X --> Flattens the slope 
+
+Fit v. Prediction 
+Rsqrd  on the data it was fit to, test /train 80% & 20%
+
+RMSE --> Lower is better
+The different CV
+Cross Validation (cv)
+
+K-Fold. 5-Folds 100 records 
+
+
+Overfitting 
+
+
+How to pick features?
+- multicollinearity and your prediction
+
+
+
+--
+## Reflection
+
+<!-- CHANGE THIS: 3-4 sentences -->
+
+
+## Questions I Still Have
+
+- overfitting ??
+
+-
+-
