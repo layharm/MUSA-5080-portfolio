@@ -1,0 +1,58 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Home",
+    "section": "",
+    "text": "Welcome to my portfolio for MUSA 5080: Public Policy Analytics at the University of Pennsylvania.\nThis site documents my work in the Master of Urban Spatial Analytics program — weekly notes, course assignments, and a final project applying data analysis to urban policy questions.\n\n\n\nI’m a student in the Masters of City Planning program at UPenn. My background is in Sociology, and I’m interested in the neighborhood revitalization, economic development and public private partnerships.\n\n\n\n\nWeekly Notes — what I’m learning each week\nAssignments — analyses completed for the course\nAbout — more background and how to reach me\n\n\n\n\n\n\nEmail: harmon1@upenn.edu\nGitHub: @layharm"
+  },
+  {
+    "objectID": "index.html#about-me",
+    "href": "index.html#about-me",
+    "title": "Home",
+    "section": "",
+    "text": "I’m a student in the Masters of City Planning program at UPenn. My background is in Sociology, and I’m interested in the neighborhood revitalization, economic development and public private partnerships."
+  },
+  {
+    "objectID": "index.html#what-youll-find-here",
+    "href": "index.html#what-youll-find-here",
+    "title": "Home",
+    "section": "",
+    "text": "Weekly Notes — what I’m learning each week\nAssignments — analyses completed for the course\nAbout — more background and how to reach me"
+  },
+  {
+    "objectID": "index.html#get-in-touch",
+    "href": "index.html#get-in-touch",
+    "title": "Home",
+    "section": "",
+    "text": "Email: harmon1@upenn.edu\nGitHub: @layharm"
+  },
+  {
+    "objectID": "weekly-notes/index.html",
+    "href": "weekly-notes/index.html",
+    "title": "Weekly Notes",
+    "section": "",
+    "text": "Notes from each week of MUSA 5080. New entries appear here automatically — add a .qmd file to this folder and render.\n\n\n\n\n\n\n\n\n\n\n\nWeek 3: ggplot and\n\n\nFirst impressions, and getting the workflow running.\n\n\n\n\n\nSep 11, 2026\n\n\n\n\n\n\n\nWeek 5: Machine Learning\n\n\nFirst impressions, and getting the workflow running.\n\n\n\n\n\nSep 11, 2026\n\n\n\n\n\n\n\nWeek 1: Getting Set Up\n\n\nFirst impressions, and getting the workflow running.\n\n\n\n\n\nAug 28, 2026\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "weekly-notes/week-03.html",
+    "href": "weekly-notes/week-03.html",
+    "title": "Week 3: ggplot and",
+    "section": "",
+    "text": "Ansombe’s Quartet -why we visualize data\nPlot is a mapping from columns in your data to visual properties on your page (“Grammar of Graphics”) or “gg”\n\nimportant to note, if not assigned to p (p &lt;- ggplot), ggplot is made but not displayed\n\n\nggplot(data) creates a blank canvas,\naes(…) aka the aesthetic mappings not what you would think, this is not decorating! its. just. business.\ngeom_*() = what shape or type of chart will be drawn\n\nexample: ggplot(tract_data) + aes(x = population, y = moe_pct) + geom_point()\n\nwhere it gets tricky aes(color = “blue”) will not get you the color blue!!! instead put it into the details of the point instead: geom_point(color=“blue”)\n\nHow is a variable spread out? geom_histogram() How do 2 variables relate? geom_point() How do groups compare? geom_boxplot() or geom_col() How do things change overtime? geom_line() How uncertain is a value? geom_errorbar() Also, facet_wrap(~reliability) for low med and high\ncord_flip, flips the cordinates slice_head, take the top number of objects *using mutate with a column that alredy exists, rewrites that column ex: mutate(NAME) theme_minimal\n\n\n\n\n\n\nsecond half of class coefficent of variation (cv), this is a relavant measure of sampling error standard error: how many people you asked, how big the differnce between the answers\n\n\nderived uncentainty, you have to account for the margin of error\n\n\nchange over time 1. overlapping intervals, always compare non overlapping intervals Questions? - build instead of environment? when to use what\n\n\nSet up the portfolio workflow: made a repository from a template, cloned it with GitHub Desktop, edited files in RStudio, rendered with Quarto, and published to GitHub Pages.\n\n\n## Key Concepts\n\n\nThree places a file can live:\n\n\n1. My computer — where I edit 2. GitHub.com — where it’s stored 3. My live site — what the world sees\n\n\nThe loop: Edit → Save → Render → Commit → Push → wait → refresh\n\n\n## Proving R Works\n\n\nThe chunk below runs when this page renders. If you can see a result underneath it on your published site, R and Quarto are talking to each other correctly.\n\n\n## Reflection\n\n\n\n\n\nWhat I want out of this course:\n\n\nOne thing I’m nervous about:\n\n\n## Questions I Still Have"
+  },
+  {
+    "objectID": "weekly-notes/week-03.html#what-we-did",
+    "href": "weekly-notes/week-03.html#what-we-did",
+    "title": "Week 3: ggplot and",
+    "section": "",
+    "text": "Ansombe’s Quartet -why we visualize data\nPlot is a mapping from columns in your data to visual properties on your page (“Grammar of Graphics”) or “gg”\n\nimportant to note, if not assigned to p (p &lt;- ggplot), ggplot is made but not displayed\n\n\nggplot(data) creates a blank canvas,\naes(…) aka the aesthetic mappings not what you would think, this is not decorating! its. just. business.\ngeom_*() = what shape or type of chart will be drawn\n\nexample: ggplot(tract_data) + aes(x = population, y = moe_pct) + geom_point()\n\nwhere it gets tricky aes(color = “blue”) will not get you the color blue!!! instead put it into the details of the point instead: geom_point(color=“blue”)\n\nHow is a variable spread out? geom_histogram() How do 2 variables relate? geom_point() How do groups compare? geom_boxplot() or geom_col() How do things change overtime? geom_line() How uncertain is a value? geom_errorbar() Also, facet_wrap(~reliability) for low med and high\ncord_flip, flips the cordinates slice_head, take the top number of objects *using mutate with a column that alredy exists, rewrites that column ex: mutate(NAME) theme_minimal\n\n\n\n\n\n\nsecond half of class coefficent of variation (cv), this is a relavant measure of sampling error standard error: how many people you asked, how big the differnce between the answers\n\n\nderived uncentainty, you have to account for the margin of error\n\n\nchange over time 1. overlapping intervals, always compare non overlapping intervals Questions? - build instead of environment? when to use what\n\n\nSet up the portfolio workflow: made a repository from a template, cloned it with GitHub Desktop, edited files in RStudio, rendered with Quarto, and published to GitHub Pages.\n\n\n## Key Concepts\n\n\nThree places a file can live:\n\n\n1. My computer — where I edit 2. GitHub.com — where it’s stored 3. My live site — what the world sees\n\n\nThe loop: Edit → Save → Render → Commit → Push → wait → refresh\n\n\n## Proving R Works\n\n\nThe chunk below runs when this page renders. If you can see a result underneath it on your published site, R and Quarto are talking to each other correctly.\n\n\n## Reflection\n\n\n\n\n\nWhat I want out of this course:\n\n\nOne thing I’m nervous about:\n\n\n## Questions I Still Have"
+  },
+  {
+    "objectID": "weekly-notes/week-05.html#section",
+    "href": "weekly-notes/week-05.html#section",
+    "title": "Week 5: Machine Learning",
+    "section": "",
+    "text": "Review from last week - what is the differnce between st.set() and st.transform st.set() is not to set the corridinate system to what you want it to be, it has to be in what you know it to be, then it can be “transformed” with st.transform()\nLinear Regression\nMachine learning attempts to predict something using a different variable\n\nrelationship between income and rent is\nfeatures = variables = indicators\n\nY = f(x) + E | rigid —————- flexible\nParametric v Non-Parametric - parametric assusme a functional form\nM1 &lt;– lm (med_rent~med_inc,data=tracts)\nSummary M1\nlarger t-value means we are more confident that the relationship or slope is accurate\nNoise in Y goes in the residuals - systematic variation (not noise) Noise in X –&gt; Flattens the slope\nFit v. Prediction Rsqrd on the data it was fit to, test /train 80% & 20%\nRMSE –&gt; Lower is better The different CV Cross Validation (cv)\nK-Fold. 5-Folds 100 records\nOverfitting\nHow to pick features? - multicollinearity and your prediction\n\n\n\n\n\n\n## Reflection\n\n\n\n\n\n## Questions I Still Have\n\n\n- overfitting ??"
+  }
+]

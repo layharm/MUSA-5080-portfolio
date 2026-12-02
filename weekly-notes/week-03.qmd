@@ -70,9 +70,6 @@ The loop: **Edit → Save → Render → Commit → Push → wait → refresh**
 The chunk below runs when this page renders. If you can see a result underneath
 it on your published site, R and Quarto are talking to each other correctly.
 
-```{r}
-sessionInfo()$R.version$version.string
-```
 
 ## Reflection
 
