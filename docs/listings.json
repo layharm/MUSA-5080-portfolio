@@ -6,5 +6,15 @@
       "/weekly-notes/week-05.html",
       "/weekly-notes/week-01.html"
     ]
+  },
+  {
+    "listing": "/assignments/index.html",
+    "items": [
+      "/assignments/assignment4/assignment_feature_engineering_template.html",
+      "/assignments/assignment6/week11_lab.html",
+      "/assignments/assignment6/A6_parole_reform.html",
+      "/assignments/assignment3.html",
+      "/assignments/assignment2  (1).html"
+    ]
   }
 ]

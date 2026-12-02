@@ -10,9 +10,12 @@ format:
 execute:
   warning: false
   message: false
+editor: 
+  markdown: 
+    wrap: 72
 ---
 
-:::
+\:::
 
 ## Setup
 
@@ -21,51 +24,51 @@ library(tidyverse)
 library(tidycensus)
 ```
 
-::: {.callout-note}
+::: callout-note
 ## Delete this box
 
-If this chunk fails, your Census API key isn't set up. Check your `.Renviron`
-file, then **restart R** — that's the step people forget.
+If this chunk fails, your Census API key isn't set up. Check your
+`.Renviron` file, then **restart R** — that's the step people forget.
 :::
 
----
+------------------------------------------------------------------------
 
 ## The question
 
-Every number the American Community Survey publishes is an estimate drawn from a
-sample, not a count. That means every number comes with a margin of error — a
-statement about how wrong it might be.
+Every number the American Community Survey publishes is an estimate
+drawn from a sample, not a count. That means every number comes with a
+margin of error — a statement about how wrong it might be.
 
 Most people ignore it. In this assignment, you won't.
 
+**In this analysis, I look at Median Household Income across counties in
+Pennsylvania, and ask which communities we measure most and least
+reliably.**
 
-**In this analysis, I look at Median Household Income across counties in Pennsylvania, and
-ask which communities we measure most and least reliably.**
-
----
+------------------------------------------------------------------------
 
 ## Choosing what to measure
 
-::: {.callout-note}
+::: callout-note
 ## Instructions — delete this box
 
-Pick **a state** and **a variable**. Anything except Pennsylvania and median
-household income, which we did in class.
+Pick **a state** and **a variable**. Anything except Pennsylvania and
+median household income, which we did in class.
 
 Some variables that work well:
 
-| Code | What it is |
-|------|-----------|
-| `B19013_001` | Median household income |
-| `B25064_001` | Median gross rent |
-| `B25077_001` | Median home value |
-| `B01002_001` | Median age |
+| Code         | What it is                          |
+|--------------|-------------------------------------|
+| `B19013_001` | Median household income             |
+| `B25064_001` | Median gross rent                   |
+| `B25077_001` | Median home value                   |
+| `B01002_001` | Median age                          |
 | `B08303_001` | Total commuters (travel time table) |
-| `B15003_022` | Number with a bachelor's degree |
+| `B15003_022` | Number with a bachelor's degree     |
 
 Want something else? Run this in your **console** (not in a chunk):
 
-```r
+``` r
 vars <- load_variables(2023, "acs5")
 View(vars)
 ```
@@ -97,29 +100,28 @@ dim(county_data)
 head(county_data)
 ```
 
-::: {.callout-tip}
+::: callout-tip
 ## Delete this box
 
-Below, say how many counties are in your state and confirm your row count matches.
-One sentence.
+Below, say how many counties are in your state and confirm your row
+count matches. One sentence.
 :::
 
-**[How many rows did you get? Does that match the number of counties in your state?]**
+**\[How many rows did you get? Does that match the number of counties in
+your state?\]**
 
-**The pull returned 67 rows, one for each of Pennsylvania’s 67 counties, so every county is accounted for.
----
+## \*\*The pull returned 67 rows, one for each of Pennsylvania’s 67 counties, so every county is accounted for.
 
 ## How big is the margin of error?
 
-A margin of error of 3,000 means something very different for an estimate of 20,000
-than for an estimate of 200,000. To compare across places, we need it as a
-percentage.
+A margin of error of 3,000 means something very different for an
+estimate of 20,000 than for an estimate of 200,000. To compare across
+places, we need it as a percentage.
 
 ```{r}
 county_data <- county_data %>%
   mutate(moe_pct = moe / estimate * 100)
 ```
-
 
 Now sort to see which counties are measured least reliably.
 
@@ -130,12 +132,12 @@ county_data %>%
   head(10)
 ```
 
+\*\*\* Cameron County is the most reliable county in the dataset with a
+moe_pct of 9.07%.Its median household income is estimated at \$47,681,
+with a margin of error of \$4,326, or about 9.1%. Sullivan County (7.9%)
+and Montour County (7.7%) follow. \:::
 
-*** Cameron County is the most reliable county in the dataset with a moe_pct of 9.07%.Its median household income is estimated at $47,681, with a margin of error of $4,326, or about 9.1%. Sullivan County (7.9%) and Montour County (7.7%) follow.
-:::
-
-
----
+------------------------------------------------------------------------
 
 ## Sorting counties into reliability categories
 
@@ -150,23 +152,26 @@ county_data <- county_data %>%
 count(county_data, reliability)
 ```
 
-::: {.callout-note}
+::: callout-note
 ## Delete this box
 
-Those cutoffs (5% and 10%) are a bit of a judgment call, not a law of nature. If almost
-every county lands in one category, adjust them so the split is informative for
-*your* variable — then say in your writing that you changed them and why. (I have a feeling for county-level, you may end up in high confidence everywhere - is smaller geographies where it really shows up. So feel free to change those numbers around a bit)
+Those cutoffs (5% and 10%) are a bit of a judgment call, not a law of
+nature. If almost every county lands in one category, adjust them so the
+split is informative for *your* variable — then say in your writing that
+you changed them and why. (I have a feeling for county-level, you may
+end up in high confidence everywhere - is smaller geographies where it
+really shows up. So feel free to change those numbers around a bit)
 :::
 
-**[How many counties fall into each category?]** 
-**57 counties fall into high confidence, 10 into moderate confidence and none low. 
+**\[How many counties fall into each category?\]** \*\*57 counties fall
+into high confidence, 10 into moderate confidence and none low.
 
----
+------------------------------------------------------------------------
 
 ## Is the margin of error bigger in small places?
 
-To answer this we need population and our variable side by side, in the same row.
-That means a **wide** pull.
+To answer this we need population and our variable side by side, in the
+same row. That means a **wide** pull.
 
 ```{r}
 county_wide <- get_acs(
@@ -182,7 +187,6 @@ county_wide <- get_acs(
 head(county_wide)
 ```
 
-
 ```{r}
 county_wide <- county_wide %>%
   mutate(moe_pct = myvarM / myvarE * 100) %>%
@@ -193,7 +197,8 @@ county_wide <- county_wide %>%
   ))
 ```
 
-Now compare the average population of counties in each reliability category.
+Now compare the average population of counties in each reliability
+category.
 
 ```{r}
 county_wide %>%
@@ -204,47 +209,52 @@ county_wide %>%
   )
 ```
 
-**[What is the average population of high-confidence counties versus low-confidence
-counties? Is there a pattern?]**
+**\[What is the average population of high-confidence counties versus
+low-confidence counties? Is there a pattern?\]**
 
-The 57 high-confidence counties average about 223,000 residents, compared with about 26,000 for the 10 moderate-confidence counties, so the high-confidence counties are roughly 8.5 times larger. This shows a pattern that the smaller a county’s population, the larger its margin of error relative to its estimate, because smaller places seem to yield smaller ACS samples.
+The 57 high-confidence counties average about 223,000 residents,
+compared with about 26,000 for the 10 moderate-confidence counties, so
+the high-confidence counties are roughly 8.5 times larger. This shows a
+pattern that the smaller a county’s population, the larger its margin of
+error relative to its estimate, because smaller places seem to yield
+smaller ACS samples.
 
----
+------------------------------------------------------------------------
 
 ## What this means for policy
 
-::: {.callout-important}
+::: callout-important
 ## Instructions — delete this box
 
-**Write 200–250 words.** 
+**Write 200–250 words.**
 
 Address all three:
 
-1. **Which communities in your state do we know the least about?** Name specific
-   counties from your results.
-2. **Why?** Connect the pattern to how the ACS actually works — it's a sample, and
-   smaller places yield smaller samples.
-3. **What could go wrong?** Imagine a state agency allocating funding using your
-   variable, treating every county's number as equally certain. Who is likely to be
-   hurt, and how?
+1.  **Which communities in your state do we know the least about?** Name
+    specific counties from your results.
+2.  **Why?** Connect the pattern to how the ACS actually works — it's a
+    sample, and smaller places yield smaller samples.
+3.  **What could go wrong?** Imagine a state agency allocating funding
+    using your variable, treating every county's number as equally
+    certain. Who is likely to be hurt, and how?
 
-Use your own numbers. 
+Use your own numbers.
 :::
 
-**[Your 200–250 word reflection goes here.]**
+**\[Your 200–250 word reflection goes here.\]**
 
----
+------------------------------------------------------------------------
 
 ## Before you submit
 
-::: {.callout-note}
+::: callout-note
 ## Delete this box — checklist
 
-- [ x] Your name is in the YAML header
+- \[ x\] Your name is in the YAML header
 - [ ] Every instruction callout is deleted
 - [ ] Every `[bracketed prompt]` is replaced with your own writing
-- [x ] No `___` blanks remain anywhere
-- [x ] The file is at `assignments/assignment2.qmd`
+- \[x \] No `___` blanks remain anywhere
+- \[x \] The file is at `assignments/assignment2.qmd`
 - [ ] **Session → Restart R**, then render the whole project. It works.
 - [ ] Committed and pushed
 - [ ] You opened your live site and looked at the published page

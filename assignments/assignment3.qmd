@@ -142,6 +142,7 @@ ggplot(pov, aes(x = reorder(GEOID, change), y = change)) +
 ```{r}
 #| label: reliability-table
 #| tbl-cap: "Tracts named in the article, with CV-based reliability"
+library(gt)
 top_tracts <- bind_rows(
   pov %>% slice_max(order_by = change, n = 5),
   pov %>% slice_min(order_by = change, n = 5)
@@ -152,7 +153,7 @@ top_tracts %>%
   gt() %>%
   tab_source_note("Reliability thresholds: CV < 12% High, 12–40% Moderate, > 40% Low (Jurjevich et al. 2018)")
 
-library(gt)
+
 ```
 
 ```{r}

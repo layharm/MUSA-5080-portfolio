@@ -58,7 +58,7 @@ A few things to know before you start:
 #| label: setup
 library(tidyverse)
 
-nij <- read_csv("C:/Users/layha/Desktop/Penn/MUSA5080WIP/MUSA-5080-portfolio/MUSA-5080-portfolio/data/nij_recidivism.csv") %>%
+nij <- read_csv("~/Documents/GitHub/MUSA-5080-portfolio/data/nij_recidivism.csv") %>%
   mutate(
     recid = as.integer(Recidivism_Within_3years == "Yes"),
     male               = as.integer(Gender == "M"),
